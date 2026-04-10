@@ -45,10 +45,12 @@ INTELLIHIRE is an AI-driven interview preparation platform that provides **ATS r
 
 📊 Performance Analytics Dashboard
 
+<img width="1785" height="907" alt="image" src="https://github.com/user-attachments/assets/6a528549-4c74-4512-9762-27aa462a3a37" />
 
 
 🎤 Behavioral Interview Simulation
-image
+<img width="1515" height="837" alt="image" src="https://github.com/user-attachments/assets/f7017af0-d0a5-46e2-a76f-126115a15efc" />
+
 
 ---
 
@@ -84,3 +86,10 @@ This project demonstrates an intelligent interview preparation system with:
 • Designation-based roadmap generation
 • AI-based interview simulation
 • Real-time performance analytics
+
+---
+
+REPORT
+
+[INTELLIHIRE.pdf](https://github.com/user-attachments/files/26623506/INTELLIHIRE.pdf)
+
