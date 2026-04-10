@@ -29,16 +29,23 @@ INTELLIHIRE is an AI-driven interview preparation platform that provides **ATS r
 
 
 📄 Resume Upload & ATS Analysis
+<img width="1858" height="867" alt="img6_ats" src="https://github.com/user-attachments/assets/f1d3b2e5-be55-4646-911b-e82aacc29622" />
 
 
 🗺️ Designation-Based Roadmap Generation
-image
+<img width="1822" height="896" alt="img7_roadmap" src="https://github.com/user-attachments/assets/95564e2b-19d1-4893-a8e4-bf30b30b7b2f" />
+
 
 💻 Coding Practice & Evaluation
-image
+<img width="1736" height="653" alt="img3_coding_platforms" src="https://github.com/user-attachments/assets/2d4bcb11-1953-48b8-8845-d00d42805c29" />
+
+
+<img width="1685" height="853" alt="img4_daily_practice_session" src="https://github.com/user-attachments/assets/a07a1017-bc90-474e-a46d-ed291ead16c0" />
+
 
 📊 Performance Analytics Dashboard
-image
+
+
 
 🎤 Behavioral Interview Simulation
 image
