@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="glass-card p-4 rounded-4">
+  <h2 class="text-light mb-4">20 MCQ Training Platforms</h2>
+  <div class="row g-3">
+    {% for item in items %}
+    <div class="col-md-6">
+      <div class="note-card h-100">
+        <h5>{{ item.name }}</h5>
+        <p>{{ item.description }}</p>
+        <a href="{{ item.url }}" target="_blank" class="btn btn-sm btn-gradient">Open Platform</a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

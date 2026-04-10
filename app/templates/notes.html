@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-4">
+    <div class="glass-card p-4 rounded-4">
+      <h3 class="text-light mb-3">Upload Notes</h3>
+      <form method="POST" enctype="multipart/form-data">
+        <div class="mb-3">
+          <label class="form-label text-light">Title</label>
+          <input type="text" name="title" class="form-control" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label text-light">Category</label>
+          <input type="text" name="category" class="form-control" placeholder="DSA / DBMS / Aptitude">
+        </div>
+        <div class="mb-3">
+          <label class="form-label text-light">File</label>
+          <input type="file" name="file" class="form-control" required>
+        </div>
+        <button class="btn btn-gradient w-100">Upload</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-lg-8">
+    <div class="glass-card p-4 rounded-4">
+      <h3 class="text-light mb-3">My Notes</h3>
+      <div class="row g-3">
+        {% for note in notes %}
+        <div class="col-md-6">
+          <div class="note-card">
+            <h5>{{ note.title }}</h5>
+            <p class="mb-1">{{ note.category }}</p>
+            <small>{{ note.uploaded_at.strftime('%d-%m-%Y %H:%M') }}</small>
+            <div class="mt-3">
+              <a href="{{ url_for('notes.view_note', note_id=note.id) }}" target="_blank" class="btn btn-sm btn-gradient">View</a>
+            </div>
+          </div>
+        </div>
+        {% else %}
+        <p class="text-light">No notes uploaded yet.</p>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

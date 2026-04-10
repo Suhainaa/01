@@ -1,0 +1,24 @@
+<nav class="navbar navbar-expand-lg navbar-dark glass-nav sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="{{ url_for('main.index') }}">AI Interview Platform</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+        {% if current_user.is_authenticated %}
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('main.dashboard') }}">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('notes.notes_home') }}">Notes</a></li>
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('practice.daily_practice') }}">Daily Practice</a></li>
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('resume.builder') }}">Resume Builder</a></li>
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('roadmap.roadmap_home') }}">Roadmap</a></li>
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('companies.company_wise') }}">Company Prep</a></li>
+          <li class="nav-item"><a class="btn btn-gradient" href="{{ url_for('auth.logout') }}">Logout</a></li>
+        {% else %}
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('auth.login') }}">Login</a></li>
+          <li class="nav-item"><a class="btn btn-gradient" href="{{ url_for('auth.register') }}">Register</a></li>
+        {% endif %}
+      </ul>
+    </div>
+  </div>
+</nav>

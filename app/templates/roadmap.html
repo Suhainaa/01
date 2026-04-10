@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-6">
+    <div class="glass-card p-4 rounded-4 h-100">
+      <h3 class="text-light mb-3">Designation Based Roadmap</h3>
+
+      <form method="POST">
+        <input type="hidden" name="action" value="designation_based">
+
+        <div class="mb-3">
+          <label class="form-label text-light">Target Designation</label>
+          <input
+            type="text"
+            name="designation"
+            class="form-control"
+            placeholder="Python Developer"
+            required
+          >
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label text-light">Job Description</label>
+          <textarea
+            name="job_description"
+            rows="6"
+            class="form-control"
+            placeholder="Paste job description here..."></textarea>
+        </div>
+
+        <button class="btn btn-gradient">Generate Roadmap</button>
+      </form>
+
+      {% if designation_result %}
+        <div class="mt-4 text-light">
+          <h5>Required Skills</h5>
+          <ul>
+            {% for s in designation_result.skills_required %}
+              <li>{{ s }}</li>
+            {% endfor %}
+          </ul>
+
+          <h5>Study Plan</h5>
+          <ul>
+            {% for s in designation_result.study_plan %}
+              <li>{{ s }}</li>
+            {% endfor %}
+          </ul>
+
+          <p>
+            <strong>Analysis:</strong>
+            {{ designation_result.job_description_analysis }}
+          </p>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="glass-card p-4 rounded-4 h-100">
+      <h3 class="text-light mb-3">Resume Based Roadmap</h3>
+
+      <form method="POST" enctype="multipart/form-data">
+        <input type="hidden" name="action" value="resume_based">
+
+        <div class="mb-3">
+          <label class="form-label text-light">Upload Resume</label>
+          <input type="file" name="resume_file" class="form-control" required>
+        </div>
+
+        <button class="btn btn-gradient">Analyze Resume</button>
+      </form>
+
+      {% if resume_result %}
+        <div class="mt-4 text-light">
+          <h5>Recommended Roles</h5>
+          <ul>
+            {% for r in resume_result.recommended_roles %}
+              <li>{{ r }}</li>
+            {% endfor %}
+          </ul>
+
+          <h5>Improvements</h5>
+          <ul>
+            {% for r in resume_result.improvements %}
+              <li>{{ r }}</li>
+            {% endfor %}
+          </ul>
+
+          <h5>Next Steps</h5>
+          <ul>
+            {% for n in resume_result.next_steps %}
+              <li>{{ n }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

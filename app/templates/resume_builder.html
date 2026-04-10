@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-4">
+    <div class="glass-card p-4 rounded-4">
+      <h3 class="text-light mb-3">Upload Resume</h3>
+      <form method="POST" enctype="multipart/form-data">
+        <div class="mb-3">
+          <label class="form-label text-light">Resume File</label>
+          <input type="file" name="resume_file" class="form-control" required>
+        </div>
+        <button class="btn btn-gradient w-100">Analyze Resume</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-lg-8">
+    <div class="glass-card p-4 rounded-4">
+      <h3 class="text-light">Resume ATS Analysis</h3>
+      {% if latest_resume %}
+        <div class="score-ring mt-3 mb-3">
+          <h1>{{ latest_resume.ats_score }}/100</h1>
+          <p>ATS Score</p>
+        </div>
+        <h5 class="text-light">Recommendations</h5>
+        <ul class="text-light">
+          {% for line in latest_resume.recommendations.split('\n') %}
+            <li>{{ line }}</li>
+          {% endfor %}
+        </ul>
+        <hr class="text-light">
+        <h5 class="text-light">ATS Friendly Resume Tips</h5>
+        <ul class="text-light">
+          <li>Use simple formatting and avoid complex tables.</li>
+          <li>Add role-specific keywords from job descriptions.</li>
+          <li>Keep sections clear: Summary, Skills, Projects, Education, Experience.</li>
+          <li>Use action verbs and measurable achievements.</li>
+          <li>Include GitHub, LinkedIn, and project links.</li>
+        </ul>
+      {% else %}
+        <p class="text-light mt-3">Upload a resume to see ATS score and improvements.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

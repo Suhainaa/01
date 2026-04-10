@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero-section p-5 rounded-4 glass-card text-light">
+    <div class="row align-items-center">
+        <div class="col-lg-7">
+            <span class="badge bg-info text-dark mb-3">Placement • Practice • Resume • Growth</span>
+            <h1 class="display-5 fw-bold mb-3">AI-Powered Interview Platform</h1>
+            <p class="lead">Upload notes, practice coding and MCQ tests, build ATS-friendly resumes, track your job roadmap, attend daily interview sessions, and prepare company-wise smarter.</p>
+            <div class="d-flex gap-3 mt-4 flex-wrap">
+                <a href="{{ url_for('auth.register') }}" class="btn btn-gradient btn-lg">Get Started</a>
+                <a href="{{ url_for('auth.login') }}" class="btn btn-outline-light btn-lg">Login</a>
+            </div>
+        </div>
+        <div class="col-lg-5 mt-4 mt-lg-0">
+            <div class="hero-panel p-4 rounded-4">
+                <h4 class="fw-bold">Features</h4>
+                <ul class="feature-list mt-3">
+                    <li>Notes & Materials Upload</li>
+                    <li>20 Coding + 20 MCQ Practice Links</li>
+                    <li>Resume ATS Analyzer</li>
+                    <li>Designation & Resume Based Roadmap</li>
+                    <li>Daily Coding, MCQ, HR Sessions</li>
+                    <li>Company Wise Preparation</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

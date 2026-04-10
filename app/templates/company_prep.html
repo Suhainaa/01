@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="text-light mb-4">Company Wise Preparation</h2>
+<div class="row g-4">
+  {% for c in companies %}
+  <div class="col-lg-6">
+    <div class="glass-card p-4 rounded-4 h-100">
+      <h3 class="text-light">{{ c.company_name }}</h3>
+      <p class="text-light"><strong>Rounds:</strong> {{ c.rounds }}</p>
+      <p class="text-light"><strong>Common Questions:</strong> {{ c.common_questions }}</p>
+      <p class="text-light"><strong>How to Crack:</strong> {{ c.preparation_tips }}</p>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-7">
+    <div class="glass-card p-4 rounded-4">
+      <h2 class="mb-4 text-light">Create Account</h2>
+      <form method="POST">
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label text-light">Full Name</label>
+            <input type="text" name="full_name" class="form-control" required>
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label text-light">Email</label>
+            <input type="email" name="email" class="form-control" required>
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label text-light">Password</label>
+            <input type="password" name="password" class="form-control" required>
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label text-light">College</label>
+            <input type="text" name="college" class="form-control">
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label text-light">Department</label>
+            <input type="text" name="department" class="form-control">
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label text-light">Year</label>
+            <input type="text" name="year" class="form-control">
+          </div>
+        </div>
+        <button class="btn btn-gradient w-100">Register</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
